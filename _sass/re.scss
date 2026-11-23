@@ -5,8 +5,8 @@
 }
 
 .card-title {
-    font-family: $font-sans;
-    color: white;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
     text-decoration: none;
     font-size: 24px;
     font-weight: 600;
@@ -15,61 +15,61 @@
 }
 
 .card-author {
-    font-family: $font-sans;
-    color: white;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
     margin-top: 8px;
     font-size: 16px;
 }
 
 .card-publish {
-    font-family: $font-sans;
-    color: white;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
     font-size: 16px;
     margin-top: 6px;
     font-style: italic;
 }
 
 .card-text {
-    font-family: $font-sans;
-    color: #fde4b0;
+    font-family: var(--font-sans);
+    color: var(--color-sand);
     font-weight: 400;
 }
 
 .research-card {
-    background-color: rgba(14, 104, 115, 0.45);
+    background-color: var(--color-teal-glow);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1.5px solid transparent;
-    box-shadow: 1px 1px 15px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 1px 1px 15px 2px var(--color-shade-20);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .research-card:hover {
     transform: translateY(-4px);
-    box-shadow: 4px 6px 20px 6px rgba(0, 0, 0, 0.3);
-    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 4px 6px 20px 6px var(--color-shade-30);
+    border-color: var(--color-ink-25);
 }
 
 .arxiv-link {
     display: inline-flex;
     align-items: center;
-    color: white;
+    color: var(--color-ink);
     text-decoration: none;
     font-style: normal;
-    font-family: $font-sans;
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 600;
     line-height: 1;
     padding: 6px 14px;
-    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border: 1.5px solid var(--color-ink-50);
     border-radius: 20px;
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .arxiv-link:hover {
-    background-color: rgba(255, 255, 255, 0.2);
-    border-color: white;
-    color: white;
+    background-color: var(--color-ink-20);
+    border-color: var(--color-ink);
+    color: var(--color-ink);
     text-decoration: none;
 }
 
@@ -116,11 +116,11 @@
     align-items: center;
     gap: 6px;
     background: none;
-    border: 1.5px solid rgba(255, 255, 255, 0.5);
+    border: 1.5px solid var(--color-ink-50);
     border-radius: 20px;
     padding: 6px 14px;
-    font-family: $font-sans;
-    color: white;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
     font-size: 14px;
     font-weight: 600;
     font-style: normal;
@@ -130,8 +130,8 @@
     transition: background-color 0.2s ease, border-color 0.2s ease;
 
     &:hover {
-        background-color: rgba(255, 255, 255, 0.2);
-        border-color: white;
+        background-color: var(--color-ink-20);
+        border-color: var(--color-ink);
     }
 
     .abstract-arrow {
@@ -180,8 +180,8 @@
 }
 
 .author-full {
-    font-family: $font-sans;
-    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--font-sans);
+    color: var(--color-ink-85);
     font-size: 14px;
     line-height: 1.2;
     margin-top: 2px;
@@ -237,7 +237,7 @@
 
     .research-card:hover {
         transform: none;
-        box-shadow: 1px 1px 15px 2px rgba(0, 0, 0, 0.2);
+        box-shadow: 1px 1px 15px 2px var(--color-shade-20);
         border-color: transparent;
     }
 

@@ -1,5 +1,5 @@
 ---
-title: Bolun's Blog
+title: Bolun’s Blog
 page-type: blog
 ---
 <div class="container-fluid">
@@ -7,7 +7,7 @@ page-type: blog
 
         <div class="col-3 d-none d-lg-block">
             <nav id="side-list" class="blog-sidebar sticky-top">
-                <span class="blog-sidebar-heading">Filter by Topic</span>
+                <span class="blog-sidebar-heading">Filter by topic</span>
                 {% for item in site.data.blog_types %}
                 <a class="blog-sidebar-link" href="#" onclick="{{item.onclick_action}}">
                     {{item.type}}

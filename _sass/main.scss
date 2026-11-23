@@ -2,10 +2,38 @@
 
 :root {
     --bg-color: #c0440e;
-}
 
-.current {
-    color: green;
+    /* Type */
+    --font-sans: #{$font-sans};
+    --font-nav: #{$font-nav};
+    --font-serif-heading: #{$font-serif-heading};
+    --font-serif-body: #{$font-serif-body};
+
+    /* Colour: ink is a warm white; numbered steps are its alphas */
+    --color-cite: rgb(23, 51, 56);
+    --color-ink-10: rgba(255, 251, 247, 0.1);
+    --color-ink-12: rgba(255, 251, 247, 0.12);
+    --color-ink-15: rgba(255, 251, 247, 0.15);
+    --color-ink-20: rgba(255, 251, 247, 0.2);
+    --color-ink-25: rgba(255, 251, 247, 0.25);
+    --color-ink-30: rgba(255, 251, 247, 0.3);
+    --color-ink-40: rgba(255, 251, 247, 0.4);
+    --color-ink-50: rgba(255, 251, 247, 0.5);
+    --color-ink-55: rgba(255, 251, 247, 0.55);
+    --color-ink-60: rgba(255, 251, 247, 0.6);
+    --color-ink-65: rgba(255, 251, 247, 0.65);
+    --color-ink-70: rgba(255, 251, 247, 0.7);
+    --color-ink-75: rgba(255, 251, 247, 0.75);
+    --color-ink-85: rgba(255, 251, 247, 0.85);
+    --color-ink: #fffbf7;
+    --color-sand: #fde4b0;
+    --color-shade-15: rgba(0, 0, 0, 0.15);
+    --color-shade-20: rgba(0, 0, 0, 0.2);
+    --color-shade-25: rgba(0, 0, 0, 0.25);
+    --color-shade-30: rgba(0, 0, 0, 0.3);
+    --color-teal-glow: rgba(14, 104, 115, 0.45);
+    --color-teal-shadow: rgba(7, 48, 54, 0.55);
+    --color-umber-shadow: rgba(30, 18, 16, 0.5);
 }
 
 html {
@@ -26,8 +54,8 @@ body {
 #dot-wave-bg {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     z-index: -1;
     display: block;
     pointer-events: none;
@@ -54,17 +82,17 @@ body::before {
 }
 
 .header-brand {
-    font-family: $font-nav;
+    font-family: var(--font-nav);
     font-size: clamp(1.75rem, 4.5vw, 3rem);
-    color: #ffffff;
+    color: var(--color-ink);
     font-weight: 700;
     letter-spacing: -0.01em;
     margin: 0.5rem 0;
 }
 
 .nav-item-bolun {
-    font-family: $font-nav;
-    color: #ffffff !important;
+    font-family: var(--font-nav);
+    color: var(--color-ink) !important;
     font-size: clamp(1.1rem, 2.2vw, 1.7rem);
     font-weight: 700;
     margin: 0 0.35rem;
@@ -73,14 +101,14 @@ body::before {
 }
 
 .nav-item-bolun .nav-link {
-    color: #ffffff;
+    color: var(--color-ink);
     padding: 0.35rem 0.6rem;
     border-radius: 6px;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-item-bolun .nav-link:hover {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: var(--color-ink-10);
     text-decoration: none;
 }
 
@@ -91,19 +119,19 @@ body::before {
 
 /* Hamburger toggler: give it real breathing room + hit target on mobile. */
 .navbar-toggler {
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    border: 1.5px solid var(--color-ink-55);
     padding: 0.4rem 0.55rem;
     border-radius: 8px;
 }
 
 .navbar-toggler:focus {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 0 3px var(--color-ink-25);
 }
 
 .footer-p {
-    color: #ffffff;
+    color: var(--color-ink);
     font-weight: 700;
-    font-family: $font-nav;
+    font-family: var(--font-nav);
 }
 
 .foot-icon {
@@ -139,7 +167,7 @@ body.home-page #page-container {
     height: 100dvh;
     min-height: 100dvh;
     max-height: 100dvh;
-    overflow: hidden;
+    overflow: clip;
     /* Stop iOS pull-to-refresh / rubber-band from swallowing swipe deltas. */
     touch-action: none;
     overscroll-behavior: none;
@@ -243,10 +271,13 @@ body.home-page #footer {
        + container-fluid inner padding (0.75rem) = 1.25rem. The body gutter
        is already applied via body's width: 96%. */
     padding: 1.5rem 1.25rem 8rem;
-    color: #ffffff;
-    font-family: $font-nav;
+    color: var(--color-ink);
+    font-family: var(--font-nav);
     overflow: hidden;
+}
 
+/* Hidden only when scripting runs; with JS off the intro stays readable. */
+.js .home-intro {
     opacity: 0;
     transform: translateY(2.5rem);
     pointer-events: none;
@@ -295,3 +326,20 @@ body.home-page #footer {
     to { opacity: 0; }
 }
 
+
+/* ---------- Focus and pressed states ------------------------------------ */
+/* Instant ring (no transition) in the element's own text colour, so it reads
+   on every page tint. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    box-shadow: none;
+    transition: none;
+}
+
+a:active,
+button:active {
+    opacity: 0.72;
+}

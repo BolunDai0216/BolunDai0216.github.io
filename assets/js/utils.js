@@ -1,3 +1,5 @@
+document.documentElement.classList.add('js');
+
 // Drives the home-page color mood. The dot-wave canvas (background.js) reads
 // --bg-color and re-tints itself, so we only manage the CSS variable here.
 
